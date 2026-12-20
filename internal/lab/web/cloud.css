@@ -1,0 +1,40 @@
+body { --provider-color: #e4b66c; }
+body[data-provider="azure"] { --provider-color: #83b4e8; }
+body[data-provider="gcp"] { --provider-color: #78c996; }
+.provider-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 46px; padding: 0 28px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.provider-tabs { display: flex; align-self: stretch; gap: 20px; }
+.provider-tabs a { position: relative; display: flex; align-items: center; gap: 7px; padding: 12px 0; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.provider-tabs a::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #55565d; }
+.provider-tabs a.active { color: var(--text); }
+.provider-tabs a.active::before { background: var(--provider-color); }
+.provider-tabs a.active::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: #7170ff; }
+.provider-tabs a:hover { color: var(--text); }
+#cloud-scope { color: var(--muted); font-size: 10px; }
+#guide-nav-label { font: inherit; color: inherit; }
+.lab-filter { display: flex; align-items: center; gap: 12px; margin: 24px 0 14px; }
+.lab-filter label { margin: 0; white-space: nowrap; color: var(--muted); }
+.lab-filter select { width: auto; max-width: 100%; font-size: 11px; }
+.step-expected { white-space: normal; overflow-wrap: anywhere; }
+.terminal-help { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); }
+.terminal-help p { max-width: 900px; }
+.code-examples { min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); }
+.code-examples summary { cursor: pointer; color: var(--text); font-size: 12px; }
+.code-examples summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.example-toolbar { display: flex; align-items: flex-end; gap: 12px; margin: 12px 0; }
+.example-toolbar label { flex: 1; min-width: 0; margin: 0; color: var(--muted); }
+.example-toolbar select { display: block; margin-top: 5px; font-size: 11px; }
+.example-toolbar button { flex-shrink: 0; }
+.code-examples .example-note { max-width: none; margin: 12px 0; font-size: 11px; }
+.code-examples pre { max-height: 440px; margin-top: 12px; }
+@media (max-width: 1150px) {
+  #cloud-scope { display: none; }
+}
+@media (max-width: 760px) {
+  .provider-bar { padding: 0 16px; }
+  .provider-tabs { width: 100%; justify-content: space-between; gap: 10px; }
+  .provider-tabs a { font-size: 11px; }
+  .lab-filter { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .lab-filter select { width: 100%; }
+  .example-toolbar { flex-direction: column; align-items: stretch; }
+  .example-toolbar button { align-self: flex-start; }
+}

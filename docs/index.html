@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn AWS, Azure and Google Cloud locally with a Go simulator, 30 hands-on infrastructure labs and step-by-step command verification.">
+  <meta name="color-scheme" content="dark light">
+  <title>Cloud Dojo — Your cloud. Your playground.</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body class="landing">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="announcement"><span><strong>Learn by building.</strong> Three clouds. One local workspace.</span><a href="guide.html">Read the start guide &rarr;</a></div>
+  <div class="home-shell">
+    <header>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">c_</span>Cloud Dojo</a>
+        <div class="nav-links"><a href="#features">Product</a><a href="#preview">Preview</a><a href="#documentation">Resources</a><button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button></div>
+        <a class="button primary small" href="#install">Get started</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title">Your cloud.<br>Your playground.</h1>
+        <div class="hero-actions"><div class="buttons"><a class="button primary" href="#install">Start learning locally</a><a class="button" href="guide.html">Read the docs &rarr;</a></div><a class="release-link" href="guide.html#labs"><span>30 labs</span> Run. Check. Understand. <span aria-hidden="true">&rarr;</span></a></div>
+        <figure id="preview" class="product-shot">
+          <div class="product-preview" role="img" aria-label="Static illustration of the local console: an AWS workspace with infrastructure labs and a command to create a VPC.">
+            <aside class="preview-sidebar"><div class="preview-brand"><span>c_</span> Cloud Dojo</div><div class="preview-workspace"><i></i> Local sandbox</div><div class="preview-nav">Overview</div><div class="preview-nav selected">Infrastructure labs <span>14</span></div><div class="preview-nav">AWS CLI and limitations</div><div class="preview-label">EXPLORE SERVICES</div><div class="preview-nav">S3</div><div class="preview-nav">SQS</div><div class="preview-nav">DynamoDB</div><div class="preview-nav">VPC</div><div class="preview-nav">EKS</div><div class="preview-foot">No account. No real resources.</div></aside>
+            <div class="preview-main"><div class="preview-top">Workspace <span>/</span> AWS / Labs <small>127.0.0.1:4566</small></div><div class="preview-tabs"><span class="selected">AWS</span><span>Microsoft Azure</span><span>Google Cloud</span></div><div class="preview-content"><div class="eyebrow">Learning workspace / Infrastructure</div><h2>Infrastructure labs<span>.</span></h2><p>Create the infrastructure yourself, command by command.</p><div class="preview-row"><span>01 / Infrastructure</span><b>Web application and private database</b><span>Open lab &rarr;</span></div><div class="preview-row"><span>02 / Serverless</span><b>Decoupled orders with events</b><span>Open lab &rarr;</span></div><div class="preview-command"><div class="preview-progress">0 / 12 STEPS VERIFIED</div><h3>1. vpc / CreateVPC: lab-network</h3><p>Create and configure resources</p><div class="preview-code-label">curl / local educational API</div><pre><code>curl --fail-with-body \
+  'http://127.0.0.1:4566/api/execute' \
+  --header 'Content-Type: application/json' \
+  --data-binary '{"service":"vpc","action":"CreateVPC",
+    "params":{"Name":"lab-network","CIDR":"10.42.0.0/16"}}'</code></pre><span class="preview-action">Check step</span></div></div></div>
+          </div>
+          <figcaption>Static product illustration &middot; run commands in the local Go app &middot; this website does not execute labs</figcaption>
+        </figure>
+      </section>
+      <section id="features" class="product-section" aria-labelledby="features-title">
+        <div class="section-intro"><div><div class="eyebrow">Less theory. More understanding.</div><h2 id="features-title">Build the pieces.<br>See how they connect.</h2></div><div><p>Practice cloud concepts in a local workspace. Create resources yourself, run a command, then verify what actually changed.</p><p class="small">No account. No cloud bill. No containers required.</p></div></div>
+        <div class="grid">
+          <article class="card"><div class="feature-art" aria-hidden="true"><svg viewBox="0 0 260 160"><rect x="62" y="12" width="136" height="34" rx="6"/><path d="M130 46v30H44v28m86-28v28m0-28h86v28"/><rect x="14" y="104" width="60" height="32" rx="5"/><rect x="100" y="104" width="60" height="32" rx="5"/><rect x="186" y="104" width="60" height="32" rx="5"/><text x="130" y="34">Local workspace</text><text x="44" y="124">AWS</text><text x="130" y="124">Azure</text><text x="216" y="124">GCP</text></svg></div><span class="number">01 / Explore</span><h3>Three clouds. Separate spaces.</h3><p>Provider-specific navigation, resources and labs for AWS, Microsoft Azure and Google Cloud. One persistent local engine.</p></article>
+          <article class="card"><div class="feature-art" aria-hidden="true"><svg viewBox="0 0 260 160"><path d="M48 36v88m0-88h42m-42 44h42m-42 44h42"/><circle cx="48" cy="36" r="5"/><circle cx="48" cy="80" r="5"/><circle cx="48" cy="124" r="5"/><text x="163" y="40">Run a command</text><text x="163" y="84">Check the step</text><text x="163" y="128">Use returned IDs</text></svg></div><span class="number">02 / Practice</span><h3>You run every step.</h3><p>Starting a lab does not create infrastructure. Copy the command, run it in your terminal and verify it before continuing.</p></article>
+          <article class="card"><div class="feature-art" aria-hidden="true"><svg viewBox="0 0 260 160"><rect x="18" y="22" width="224" height="118" rx="6"/><path d="M18 49h224M36 72l9 8-9 8m20 0h22M36 107h140"/><text x="130" y="40">localhost:4566</text><text x="146" y="84">CLI / SDK / HTTP</text></svg></div><span class="number">03 / Connect</span><h3>Real tools. Honest boundaries.</h3><p>Use native AWS CLI or boto3 for supported S3, SQS, SNS and DynamoDB operations. Other services use a clearly labeled educational HTTP API.</p></article>
+          <article class="card"><span class="number">04 / Build</span><h3>Infrastructure with context</h3><p>VPCs, subnets, instances, private data, queues, event routing and object storage. Blueprints explain relationships without pretending to run Terraform or CloudFormation.</p></article>
+          <article class="card"><span class="number">05 / Diagnose</span><h3>EKS, AKS and GKE concepts</h3><p>Scheduling, HPA, node capacity, injected failures, Services, NetworkPolicy and workload identity. Deterministic models, not running Kubernetes clusters.</p></article>
+          <article class="card"><span class="number">06 / Resume</span><h3>Keep your progress</h3><p>Resources, observed commands and verified steps persist in a local JSON file. Resume an exercise or choose another state file for a fresh sandbox.</p></article>
+        </div>
+      </section>
+      <section id="install" class="product-section" aria-labelledby="install-title">
+        <div class="install"><div><div class="eyebrow">From source to sandbox</div><h2 id="install-title">Build. Open.<br>Learn.</h2><p>Use Go 1.23 or later. From the project directory, start the simulator and open the console on your own machine.</p><p class="small">No released installer or download is assumed. Obtain the project source first.</p></div><div><div class="command-row"><pre><code id="start-command">go run ./cmd/awslab</code></pre><button type="button" data-copy="start-command" hidden>Copy command</button></div><p class="notice"><strong>Open locally:</strong> <code>http://127.0.0.1:4566/console/</code></p><details><summary>Build a standalone binary</summary><div class="codeblock"><pre><code>go build -o bin/awslab ./cmd/awslab
+./bin/awslab -addr 127.0.0.1:4566 -data data/state.json</code></pre></div><p class="small">The binary does not need Go at runtime. Keep one process per state file. Never use real credentials or expose the server publicly.</p></details><a class="text-link" href="guide.html#install">Full setup and safety guide &rarr;</a></div></div>
+      </section>
+      <section id="documentation" class="product-section" aria-labelledby="documentation-title">
+        <div class="section-intro"><div><div class="eyebrow">Your field guide</div><h2 id="documentation-title">Start with a concept.<br>Finish with evidence.</h2></div><p>Understand the simulator's scope before using it. The guide covers setup, native CLI configuration, all learning tracks and what is deliberately not simulated.</p></div>
+        <div class="grid">
+          <a class="card guide-card" href="guide.html#install"><span class="number">01 / Get started</span><h3>Local setup</h3><p>Run from source, build a binary and choose a persistent state file.</p><span class="small">Read the setup guide &rarr;</span></a>
+          <a class="card guide-card" href="guide.html#labs"><span class="number">02 / Practice</span><h3>Command-driven labs</h3><p>Run each command yourself, verify the outcome and resume without losing progress.</p><span class="small">Explore the workflow &rarr;</span></a>
+          <a class="card guide-card" href="guide.html#aws-cli"><span class="number">03 / Connect</span><h3>AWS CLI and boto3</h3><p>Configure dummy credentials and the explicit localhost endpoint.</p><span class="small">Prepare your terminal &rarr;</span></a>
+          <a class="card guide-card" href="guide.html#clouds"><span class="number">04 / Explore</span><h3>AWS, Azure and Google Cloud</h3><p>Compare the three provider spaces and their infrastructure learning tracks.</p><span class="small">Browse the tracks &rarr;</span></a>
+          <a class="card guide-card" href="guide.html#kubernetes"><span class="number">05 / Go deeper</span><h3>Advanced Kubernetes</h3><p>Learn scheduling, scaling, diagnosis, networking and workload identity.</p><span class="small">Review the Kubernetes model &rarr;</span></a>
+          <a class="card guide-card" href="guide.html#limits"><span class="number">06 / Understand</span><h3>Scope and limitations</h3><p>Distinguish stored local data, modeled behavior and real cloud infrastructure.</p><span class="small">Read the boundaries &rarr;</span></a>
+        </div><div class="buttons section-actions"><a class="button primary" href="guide.html">Open documentation &rarr;</a><a class="button" href="guide.html#api">API reference</a></div>
+      </section>
+      <section class="closing"><h2>Start locally.<br>Understand the cloud.</h2><p>Build confidence through small, verifiable experiments.</p><div class="buttons"><a class="button primary" href="#install">Get started</a><a class="button" href="guide.html#limits">Understand the simulation</a></div></section>
+    </main>
+    <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">c_</span>Cloud Dojo</a><div><strong>Product</strong><a href="#features">Features</a><a href="#preview">Preview</a><a href="#install">Local setup</a></div><div><strong>Resources</strong><a href="guide.html">Documentation</a><a href="guide.html#aws-cli">CLI setup</a><a href="guide.html#limits">Limitations</a></div><p>Local-first cloud learning.<br>Not affiliated with AWS,<br>Microsoft or Google.</p></footer>
+  </div>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+</body>
+</html>

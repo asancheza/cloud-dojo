@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Cloud Dojo | AWS, Azure and Google Cloud</title>
+  <link rel="stylesheet" href="/console/style.css">
+  <link rel="stylesheet" href="/console/cloud.css">
+  <script src="/console/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#aws/home" data-page="home"><span class="brand-icon" aria-hidden="true">c_</span><span>Cloud <b>Dojo</b><small>Your learning workspace</small></span></a>
+    <div class="workspace"><span class="status-dot"></span> Local sandbox <span class="badge">GO</span></div>
+    <nav aria-label="Main navigation">
+      <a href="#home" data-page="home">Overview <span>01</span></a>
+      <a href="#labs" data-page="labs">Infrastructure labs <span id="nav-lab-count">--</span></a>
+      <a href="#guide" data-page="guide"><span id="guide-nav-label">AWS CLI and limitations</span><span>&gt;_</span></a>
+      <div class="nav-label">EXPLORE SERVICES</div>
+      <div id="service-nav"></div>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span><span>No account. No real resources.<br><small>State saved on your machine.</small></span></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><span class="muted">Workspace</span><span class="slash">/</span><span id="breadcrumb">Overview</span></div><div class="endpoint"><span class="status-dot" id="health-dot"></span><code id="endpoint"></code></div></header>
+    <div class="provider-bar"><nav class="provider-tabs" aria-label="Cloud provider"><a href="#aws/home" data-cloud="aws">AWS</a><a href="#azure/home" data-cloud="azure">Microsoft Azure</a><a href="#gcp/home" data-cloud="gcp">Google Cloud</a></nav><span id="cloud-scope">Resources isolated by provider</span></div>
+    <div id="notice" role="status" hidden></div>
+    <section id="home" class="page">
+      <div class="eyebrow" id="cloud-eyebrow">LEARN AWS BY BUILDING</div>
+      <div class="hero"><div><h1>Your cloud workspace<span>.</span></h1><p id="hero-description">Build infrastructure, connect services and understand how things work. All local, powered by a Go engine.</p><div class="hero-actions"><a class="button primary" href="#labs" data-page="labs">Start a lab <span>&rarr;</span></a><a class="button secondary" href="#s3" id="explore-services">Explore services</a></div></div><div class="cloud-art" aria-hidden="true"><div class="art-node art-top"><span id="art-network">VPC</span> <small>10.42.0.0/16</small></div><div class="art-line"></div><div class="art-row"><div class="art-node"><span id="art-compute">EC2</span> <small>compute</small></div><div class="art-node accent">Go <small>local engine</small></div><div class="art-node"><span id="art-storage">S3</span> <small>storage</small></div></div><div class="art-bottom">127.0.0.1 <span>/</span> <output id="art-region">us-east-1</output></div></div></div>
+      <div class="stats"><div><span>Services in this cloud</span><strong><output id="service-count">--</output> <small>simulated</small></strong></div><div><span>Guided infrastructure</span><strong><output id="lab-count">--</output> <small>labs</small></strong></div><div><span>Resources in this cloud</span><strong id="resource-count">0</strong></div><div><span>Real cloud connection</span><strong class="green">None <small>100% local</small></strong></div></div>
+      <div class="section-heading"><div><div class="eyebrow">FROM THEORY TO PRACTICE</div><h2>One architecture at a time</h2></div><a href="#labs" data-page="labs">View labs &rarr;</a></div>
+      <div id="home-labs" class="cards"></div>
+      <div class="section-heading"><div><div class="eyebrow">BUILDING BLOCKS OF YOUR CLOUD</div><h2>Choose a service</h2></div><span class="muted">Learn the concept. Try the API.</span></div>
+      <div id="service-cards" class="service-grid"></div>
+      <div class="disclaimer" id="cloud-disclaimer"></div>
+    </section>
+    <section id="labs" class="page" hidden>
+      <div class="eyebrow">Learning workspace / Infrastructure</div><h1>Infrastructure labs<span>.</span></h1><p class="intro">Create the infrastructure yourself, command by command from your terminal. Check each step before moving on. Starting a lab does not create resources. No Terraform, CloudFormation, kubectl or real cloud calls are executed.</p>
+      <div class="lab-filter"><label for="lab-track">Learning path</label><select id="lab-track"><option value="all">All provider labs</option><option value="foundations">Fundamentals and infrastructure</option><option value="kubernetes">Advanced Kubernetes</option></select></div>
+      <div id="lab-list" class="cards"></div>
+      <div id="lab-detail" hidden></div>
+    </section>
+    <section id="service" class="page" hidden>
+      <div id="service-eyebrow" class="eyebrow"></div><h1 id="service-title"></h1><p id="service-description" class="intro"></p>
+      <div id="service-limit" class="disclaimer"></div>
+      <div class="workbench">
+        <div class="panel"><div class="panel-heading"><h2>API playground</h2><span class="badge">POST /api/execute</span></div><label for="operation">Operation</label><select id="operation"></select><label for="params">JSON parameters <small>Examples use existing resources when possible.</small></label><textarea id="params" spellcheck="false" rows="16"></textarea><div class="toolbar"><button id="execute" class="button primary">Run operation &rarr;</button><button id="reset-example" class="button secondary">Load example</button></div></div>
+        <div class="panel"><div class="panel-heading"><h2>Response</h2><span id="response-status" class="badge">READY</span></div><pre id="response" tabindex="0">Select an operation and click Run.</pre></div>
+      </div>
+      <div class="panel state-panel"><div class="panel-heading"><h2>Service state</h2><button class="text-button" id="refresh-state">Refresh &orarr;</button></div><pre id="service-state" tabindex="0"></pre></div>
+    </section>
+    <section id="guide" class="page" hidden>
+      <div class="eyebrow">CONNECT YOUR TOOLS</div><h1 id="guide-title">Your familiar CLI.<br><span>A local endpoint.</span></h1>
+      <p class="intro" id="guide-intro"></p>
+      <div id="cloud-guide-content" hidden><div class="panel"><h2>Provider educational API</h2><pre id="cloud-api-example" tabindex="0"></pre></div><div class="disclaimer">Does not implement Azure ARM, Azure CLI, Google Cloud REST, gcloud or kubectl. Permission names are educational references; the shared model does not reproduce Azure RBAC, Google IAM, STS or federation. Roles only apply to access through WorkloadRequest.</div></div>
+      <div id="aws-guide-content">
+      <div class="panel"><div class="panel-heading"><h2>Set up a terminal</h2><span class="badge">LOCAL ONLY</span></div><pre id="cli-setup" tabindex="0"></pre></div>
+      <div class="panel"><h2>Example: work queue</h2><pre id="cli-example" tabindex="0"></pre></div>
+      <div class="panel"><h2>Compatibility, without surprises</h2><div class="table-wrap"><table><thead><tr><th>Service</th><th>Protocol / operations</th><th>Not simulated</th></tr></thead><tbody>
+        <tr><td>S3</td><td>Path-style REST XML. Buckets create/list/head/delete; objects put/get/head/delete; ListObjectsV2 with prefix.</td><td>Multipart, presigned URLs, virtual-host, ACL, versioning, encryption, ranges, conditional requests and pagination.</td></tr>
+        <tr><td>SQS</td><td>AWS JSON. CreateQueue, ListQueues, GetQueueUrl, DeleteQueue, PurgeQueue, SendMessage, ReceiveMessage, DeleteMessage, ChangeMessageVisibility, GetQueueAttributes.</td><td>Legacy Query, FIFO, batch, long polling, DLQ, redrive, policies and custom attributes.</td></tr>
+        <tr><td>SNS</td><td>Query XML. CreateTopic, ListTopics, DeleteTopic, Subscribe (SQS), Unsubscribe, ListSubscriptionsByTopic and Publish.</td><td>FIFO, filters, signatures, raw delivery, SMS, email, HTTP and delivery retries.</td></tr>
+        <tr><td>DynamoDB</td><td>AWS JSON. Create/List/Describe/DeleteTable; Put/Get/DeleteItem and Scan. HASH and RANGE; PAY_PER_REQUEST.</td><td>Query, UpdateItem, indexes, expressions, conditions, batch, transactions, TTL, streams and pagination.</td></tr>
+        <tr><td>Other 7</td><td>Educational API at /api/execute.</td><td>No AWS CLI/SDK compatibility. No VM, container, SQL or code execution.</td></tr>
+        <tr><td>EKS</td><td>Educational API: nodes, pods, HPA, networking and workload identity.</td><td>No real Kubernetes, kubectl, EKS CLI, containers or CNI.</td></tr>
+      </tbody></table></div></div>
+      <div class="disclaimer"><b>A deliberately small model.</b> Single region us-east-1, account 000000000000. No signature validation or account/region isolation. Only EKS WorkloadRequest enforces the local IAM policy; direct APIs remain unauthenticated. Single-process JSON persistence; not a production tool or a substitute for testing against AWS.</div>
+      </div>
+    </section>
+    <footer>CLOUD DOJO <span>Built in Go. Designed for learning.</span><span>Not affiliated with AWS, Microsoft or Google.</span></footer>
+  </main>
+</body>
+</html>

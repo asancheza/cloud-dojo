@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local setup, manually verified cloud labs, AWS CLI examples and simulation boundaries for Cloud Dojo.">
+  <meta name="color-scheme" content="dark light">
+  <title>Getting started — Cloud Dojo</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav class="site-nav" aria-label="Main navigation"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">c_</span>Cloud Dojo</a><div class="nav-links"><a href="index.html#features">Product</a><a href="index.html#preview">Preview</a><a href="#install">Documentation</a><button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button></div><a class="button primary small" href="index.html">Home</a></nav></header>
+  <div class="guide-layout">
+    <aside class="guide-sidebar"><div class="eyebrow">GETTING STARTED</div><nav aria-label="Guide sections"><a href="#install">Local setup</a><a href="#labs">Step-by-step labs</a><a href="#clouds">Three cloud workspaces</a><a href="#aws-cli">AWS CLI and boto3</a><a href="#kubernetes">EKS, AKS and GKE</a><a href="#api">Educational HTTP API</a><a href="#limits">Simulation boundaries</a><a href="#pages">GitHub Pages</a></nav></aside>
+    <main id="main" class="guide-main">
+      <section id="install">
+        <div class="eyebrow">Documentation / Local setup</div><h1>Your first local cloud.</h1>
+        <p>An educational simulator written in Go: 30 services, 30 infrastructure labs and three separate cloud workspaces. The English console and documentation are the default. No cloud accounts, Docker, Kubernetes installation or external Go dependencies are required.</p>
+        <h2>Run from source</h2>
+        <p>Clone <a href="https://github.com/asancheza/cloud-dojo">asancheza/cloud-dojo</a>, open a terminal in the project directory and use Go 1.23 or later.</p>
+        <div class="codeblock"><pre><code>git clone https://github.com/asancheza/cloud-dojo.git
+cd cloud-dojo</code></pre></div>
+        <div class="codeblock"><div class="code-toolbar"><span>Terminal / project root</span><button type="button" data-copy="run-source" hidden>Copy</button></div><pre><code id="run-source">go run ./cmd/awslab</code></pre></div>
+        <p>Open <code>http://127.0.0.1:4566/console/</code> on the same machine. Keep the process running while you work. Use <code>Ctrl+C</code> to stop it gracefully.</p>
+        <h3>Build a binary</h3><div class="codeblock"><pre><code>go build -o bin/awslab ./cmd/awslab
+./bin/awslab -addr 127.0.0.1:4566 -data data/state.json</code></pre></div>
+        <p>The data path is relative to your working directory. Use one process per state file. Changes persist using an atomic file replacement; a corrupt file prevents startup rather than silently losing your work.</p>
+        <h3>Start a fresh sandbox safely</h3><div class="codeblock"><pre><code>./bin/awslab -addr 127.0.0.1:4567 -data data/practice.json</code></pre></div>
+        <p>Choose an unused port and a new state filename. Do not delete existing resources or progress to start another exercise. Only loopback listen addresses are accepted. Never expose the server through a tunnel or public proxy, and never enter real credentials or sensitive data.</p>
+      </section>
+      <section id="labs">
+        <h2>You execute. The simulator verifies.</h2>
+        <ol><li>Select a cloud, open <strong>Infrastructure labs</strong> and choose an exercise.</li><li>Click <strong>Start / resume lab</strong>. This creates a guide and progress record, not infrastructure.</li><li>Choose a command format and click <strong>Copy</strong>. Run the command in your own terminal.</li><li>Click <strong>Check step</strong>. Verification requires an observed successful operation with the expected parameters and checks its result and current resource changes. The button does not execute the command or skip ahead.</li><li>Continue using the next generated command. Returned resource IDs are incorporated automatically.</li></ol>
+        <p>Execute each step once and check it before continuing. Repeated publishes, receives or writes can change the exercise. Read-only operations also need to be executed. Observations and progress survive restarts; resources from other labs remain untouched.</p>
+        <p>Final checks describe the current state, not a historical guarantee. An occupied resource name can cause a conflict; use a fresh state file rather than overwriting another exercise. YAML blueprints illustrate relationships: they are not executable CloudFormation or kubectl manifests. There is no Terraform integration.</p>
+        <h3>Command formats</h3><div class="table-wrap"><table><thead><tr><th>Service</th><th>Available examples</th></tr></thead><tbody><tr><td>S3, SQS, SNS, DynamoDB</td><td>Real AWS CLI v2 and boto3 for supported operations; educational HTTP alternatives.</td></tr><tr><td>Other AWS services, EKS/AKS/GKE, Azure, Google Cloud</td><td>curl and Python standard-library HTTP, explicitly labeled as educational APIs.</td></tr></tbody></table></div>
+      </section>
+      <section id="clouds">
+        <h2>Three clouds. Distinct learning tracks.</h2>
+        <div class="table-wrap"><table><thead><tr><th>Workspace</th><th>Services</th><th>Labs</th></tr></thead><tbody><tr><td>AWS</td><td>S3, SQS, SNS, DynamoDB, Lambda, IAM, VPC, EC2, RDS, CloudWatch, EventBridge, EKS</td><td>14</td></tr><tr><td>Microsoft Azure</td><td>Blob Storage, Service Bus, Cosmos DB, Virtual Network, Virtual Machines, Functions, local identity/RBAC, Monitor, AKS</td><td>8</td></tr><tr><td>Google Cloud</td><td>Cloud Storage, Pub/Sub, Firestore, VPC Network, Compute Engine, Cloud Functions, local IAM, Cloud Logging, GKE</td><td>8</td></tr></tbody></table></div>
+        <p>The AWS learning path covers a web application with a private database, decoupled orders, fan-out and permissions, object storage, a multitenant catalog, message redelivery, selective event routing, logical network isolation and observability, plus five EKS exercises.</p>
+        <p>Azure and Google Cloud each include network/VM, fan-out with two subscriptions, a manual function-to-document-to-object workflow and five Kubernetes exercises.</p>
+        <p>Provider tabs switch services, resources, guides and labs. Identically named resources in different providers do not share content. This is educational separation, not an authentication boundary: all providers share a process and state file.</p>
+      </section>
+      <section id="aws-cli">
+        <h2>Connect AWS CLI safely.</h2>
+        <p>Use a recent AWS CLI v2 in a dedicated terminal. Use dummy credentials and an explicit endpoint on every command; do not modify your real AWS profile.</p>
+        <div class="codeblock"><div class="code-toolbar"><span>Dedicated practice terminal</span><button type="button" data-copy="cli-env" hidden>Copy</button></div><pre><code id="cli-env">export AWS_ACCESS_KEY_ID=test
+export AWS_SECRET_ACCESS_KEY=test
+unset AWS_SESSION_TOKEN AWS_PROFILE AWS_DEFAULT_PROFILE
+export AWS_DEFAULT_REGION=us-east-1
+export AWS_EC2_METADATA_DISABLED=true
+export AWS_REQUEST_CHECKSUM_CALCULATION=when_required
+export AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
+export AWS_PAGER=""</code></pre></div>
+        <p>Optional checksum settings avoid unsupported aws-chunked streaming. Credentials and SigV4 signatures are not verified. Region and account separation are not simulated.</p>
+        <h3>Your first S3 object</h3><p>This is a standalone exercise, not a guided-lab step. Choose an unused bucket name. The subshell uses temporary files and removes only those files on exit; the bucket and object remain in your local sandbox.</p>
+        <div class="codeblock"><div class="code-toolbar"><span>AWS CLI / local S3</span><button type="button" data-copy="s3-example" hidden>Copy</button></div><pre><code id="s3-example">(
+  set -eu
+  workdir=$(mktemp -d)
+  trap 'rm -f "$workdir/hello.txt" "$workdir/download.txt"; rmdir "$workdir"' EXIT
+  aws --endpoint-url http://127.0.0.1:4566 s3api create-bucket \
+    --bucket pages-practice
+  printf 'Hello local cloud\n' > "$workdir/hello.txt"
+  aws --endpoint-url http://127.0.0.1:4566 s3api put-object \
+    --bucket pages-practice --key docs/hello.txt --body "$workdir/hello.txt"
+  aws --endpoint-url http://127.0.0.1:4566 s3api get-object \
+    --bucket pages-practice --key docs/hello.txt "$workdir/download.txt"
+  cat "$workdir/download.txt"
+)</code></pre></div>
+        <p>Use <code>s3api</code> rather than assuming high-level <code>aws s3 sync/cp</code> compatibility. This is real local storage, not a real AWS bucket. Only a subset of native S3, SQS, SNS and DynamoDB operations is implemented.</p>
+        <h3>Use boto3</h3><p>Install boto3 in a Python virtual environment. Guided labs generate complete current-step examples with explicit localhost endpoints, dummy credentials and checksum settings.</p>
+        <div class="codeblock"><div class="code-toolbar"><span>Python / list local S3 buckets</span><button type="button" data-copy="boto-example" hidden>Copy</button></div><pre><code id="boto-example">import boto3
+from botocore.config import Config
+
+s3 = boto3.client(
+    "s3",
+    endpoint_url="http://127.0.0.1:4566",
+    region_name="us-east-1",
+    aws_access_key_id="test",
+    aws_secret_access_key="test",
+    config=Config(
+        s3={"addressing_style": "path"},
+        request_checksum_calculation="when_required",
+        response_checksum_validation="when_required",
+    ),
+)
+print(s3.list_buckets())</code></pre></div>
+        <p>There is no native <code>az</code>, <code>gcloud</code>, <code>kubectl</code>, Azure SDK or Google Cloud SDK compatibility. Do not point those tools at a simulated cluster or fabricate native commands for educational services.</p>
+      </section>
+      <section id="kubernetes">
+        <h2>Advanced EKS, AKS and GKE concepts.</h2>
+        <p>Filter labs by <strong>Advanced Kubernetes</strong>. Each provider has five exercises with dedicated resources, reference blueprints and verified commands.</p>
+        <div class="table-wrap"><table><thead><tr><th>Track</th><th>Practice</th></tr></thead><tbody><tr><td>basics</td><td>Cluster, node group, requests, Deployments, pods and logical Services.</td></tr><tr><td>scaling</td><td>Manual HPA, Pending replicas, node capacity, autoscaler and scale-down.</td></tr><tr><td>debugging</td><td>InsufficientCPU, injected CrashLoopBackOff, ImagePullBackOff and readiness failures.</td></tr><tr><td>networking</td><td>Selectors, targetPort, Ready endpoints, ingress policies and logical Ingress.</td></tr><tr><td>identity</td><td>Namespace, ServiceAccount, local policy and enforced simulated workload access.</td></tr></tbody></table></div>
+        <p>IDs use <code>eks-</code>, <code>aks-</code> or <code>gke-</code> plus the track, such as <code>eks-scaling</code>. These share a deterministic educational model, not the providers' full operational differences.</p>
+        <p>No containers or real clusters run. CPU load is supplied manually; HPA and autoscaler actions do not run in background control loops. Network checks do not send traffic, and endpoints ending in <code>.invalid</code> cannot be opened. Only <code>WorkloadRequest</code> enforces workload permissions; direct simulator endpoints are unauthenticated.</p>
+      </section>
+      <section id="api">
+        <h2>A small educational HTTP API.</h2>
+        <p>Use the console playground for editable service actions and parameters. Educational calls use <code>POST /api/execute</code> with <code>service</code>, <code>action</code> and <code>params</code>. This is not a native AWS/Azure/GCP API.</p>
+        <div class="codeblock"><div class="code-toolbar"><span>curl / standalone local VPC</span><button type="button" data-copy="http-example" hidden>Copy</button></div><pre><code id="http-example">curl --fail-with-body --silent --show-error \
+  'http://127.0.0.1:4566/api/execute' \
+  --header 'Content-Type: application/json' \
+  --data-binary '{"service":"vpc","action":"CreateVPC",
+    "params":{"Name":"pages-network","CIDR":"10.0.0.0/16"}}'</code></pre></div>
+        <p>This standalone VPC does not satisfy the network lab's step: guided verification expects the lab's exact generated parameters.</p>
+        <div class="table-wrap"><table><thead><tr><th>Route</th><th>Purpose</th></tr></thead><tbody><tr><td>GET /healthz</td><td>Server readiness.</td></tr><tr><td>GET /api/state</td><td>All providers' state, including object bodies, messages and logs.</td></tr><tr><td>GET /api/labs</td><td>Lab catalog.</td></tr><tr><td>POST /api/labs/start</td><td>Start/resume a plan without creating infrastructure.</td></tr><tr><td>POST /api/labs/verify</td><td>Check the current step and return the next command.</td></tr><tr><td>POST /api/labs/check</td><td>Inspect the scenario's current final-state checks.</td></tr></tbody></table></div>
+        <p>Lab POST bodies use <code>{"ID":"network"}</code>, or another catalog ID. Inspect the start response, run its current-step command in your terminal, then call verify. <code>verification.passed</code> reports step verification; final <code>passed</code> reports scenario checks. The legacy automatic <code>/api/labs/deploy</code> mode does not advance guided steps.</p>
+      </section>
+      <section id="limits">
+        <h2>Know what is real.</h2>
+        <p>Objects, document records, messages, resource metadata and lab progress really exist locally and persist in JSON. Compute, network and Kubernetes behavior is modeled. No infrastructure is provisioned in any cloud.</p>
+        <ul><li>Native S3 has no multipart, presigned URLs, virtual-host addressing, versioning, ACLs, encryption, pagination or conditional/range requests.</li><li>SQS has no FIFO, batch, long polling or DLQ. SNS only targets local SQS queues. DynamoDB has no Query, UpdateItem, indexes, expressions, transactions, TTL or streams.</li><li>VMs are metadata, RDS is an educational JSON collection and functions execute only built-in handlers. No arbitrary code or SQL engines run.</li><li>Network checks are logical: no real routes, sockets, security groups, CNI, egress, TLS or DNS are tested.</li><li>Azure/GCP documents use collection/ID/JSON models. Messages are copied per subscription; receives have expiring local receipts and explicit acknowledgment.</li><li>No production consistency, quotas, billing or full provider error semantics. All state is held in memory and rewritten as one JSON file for small exercises. Requests are limited to 5 MiB.</li><li>Events are synchronous; failures roll back the local operation. Logs retain the latest 200 global events, not a complete audit history.</li><li>Loopback and Host/Origin checks are not authentication. All providers share a process, and direct APIs do not enforce IAM.</li></ul>
+        <p>This is not a complete provider replica, production compatibility test or replacement for LocalStack, Azurite or official emulators. The project README contains the detailed operation list and limitations.</p>
+      </section>
+      <section id="pages">
+        <h2>The website is static. The lab is local.</h2>
+        <p>This site contains documentation and a clearly labeled product illustration. It does not run Go, create resources or connect to your localhost APIs. GitHub Pages cannot host the simulator process.</p>
+        <h3>Preview the website locally</h3><div class="codeblock"><pre><code>python3 -m http.server 4570 --bind 127.0.0.1 --directory docs</code></pre></div><p>Open <code>http://127.0.0.1:4570/</code>. The website uses only relative files and links, so it works under a GitHub Pages project subpath without a build step.</p>
+        <h3>Publish on GitHub Pages</h3><p>The included <code>.github/workflows/pages.yml</code> workflow deploys only <code>docs/</code>; simulator state and source are not part of the Pages artifact. After creating or selecting a GitHub repository and pushing the project, choose <strong>GitHub Actions</strong> under <strong>Settings &gt; Pages &gt; Build and deployment</strong>, then manually run <strong>Deploy documentation to GitHub Pages</strong> from the repository's default branch.</p>
+        <p>The source repository is <a href="https://github.com/asancheza/cloud-dojo">asancheza/cloud-dojo</a>. A successful deployment is required before a public Pages URL exists; uploading the source does not automatically deploy the website. No release binary or license is assumed.</p>
+      </section>
+    </main>
+  </div>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+</body>
+</html>
